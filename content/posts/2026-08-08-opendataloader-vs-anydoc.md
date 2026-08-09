@@ -35,7 +35,7 @@ The **same document as issue one** — a Korean medical-style torture PDF with a
 
 Local mode ran immediately. The flagship hybrid mode did not.
 
-**Attempt one** — the AI backend died on startup. Cause: it read a docling model config file (UTF-8) with the system default codepage and hit `'cp949' codec can't decode byte 0xe2`. Spelled out: **the AI engine of a tool made by a Korean company failed to start because of the Korean codepage on Korean Windows.** The bug does not reproduce on English Windows. Worked around with `PYTHONUTF8=1`.
+**Attempt one** — the AI backend died on startup. Cause: it read a docling model config file (UTF-8) with the system default codepage and hit `'cp949' codec can't decode byte 0xe2`. Spelled out: **the AI engine of a tool made by a Korean company failed to start because of the Korean codepage on Korean Windows.** The bug does not reproduce on English Windows. Worked around with `PYTHONUTF8=1`. (Reported upstream with the repro: [opendataloader-pdf#673](https://github.com/opendataloader-project/opendataloader-pdf/issues/673).)
 
 **Attempt two** — this time PyTorch decided to JIT-compile and went looking for the MSVC compiler (`cl`). The tool that "requires no GPU" turned out to require a C++ compiler. Worked around with `TORCHDYNAMO_DISABLE=1`.
 

@@ -37,7 +37,7 @@ prompt:     하단 부록 (원문 그대로, 내부 경로는 ███)
 
 로컬 모드는 바로 돌았다. 플래그십인 hybrid 모드는 그러지 않았다.
 
-**1차 시도** — AI 백엔드가 기동 중 사망. 원인: docling 모델 설정 파일(UTF-8)을 시스템 기본 코드페이지로 읽다가 `'cp949' codec can't decode byte 0xe2`. 풀어 쓰면: **한국 회사가 만든 도구의 AI 엔진이, 한국어 Windows의 한국어 코드페이지 때문에, 기동하지 못했다.** 영어 Windows에서는 재현되지 않는 버그다. `PYTHONUTF8=1`로 우회했다.
+**1차 시도** — AI 백엔드가 기동 중 사망. 원인: docling 모델 설정 파일(UTF-8)을 시스템 기본 코드페이지로 읽다가 `'cp949' codec can't decode byte 0xe2`. 풀어 쓰면: **한국 회사가 만든 도구의 AI 엔진이, 한국어 Windows의 한국어 코드페이지 때문에, 기동하지 못했다.** 영어 Windows에서는 재현되지 않는 버그다. `PYTHONUTF8=1`로 우회했다. (이 버그는 재현 절차와 함께 upstream에 제보해 두었다: [opendataloader-pdf#673](https://github.com/opendataloader-project/opendataloader-pdf/issues/673).)
 
 **2차 시도** — 이번엔 PyTorch가 JIT 컴파일을 하겠다며 MSVC 컴파일러(`cl`)를 찾다가 사망. "GPU 불필요"라는 도구가 C++ 컴파일러는 필요로 했다. `TORCHDYNAMO_DISABLE=1`로 우회했다.
 
