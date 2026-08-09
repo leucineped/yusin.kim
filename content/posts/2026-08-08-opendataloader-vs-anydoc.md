@@ -1,9 +1,8 @@
 ---
 title: "Two #1-benchmark claims walk into the same Korean document: Hancom's OpenDataLoader-PDF vs anydoc"
-date: 2026-08-08
+date: 2026-08-09
 description: "Hancom's OpenDataLoader-PDF claims first place on open-source PDF benchmarks. We ran it against the same Korean torture document as issue one. The Korean company's tool died on Korean Windows first."
 status: budding
-draft: true
 ---
 
 ```
@@ -86,7 +85,11 @@ Same rule as issue one: I'm the one who actually runs these tools, so the verdic
 
 ### The editorial desk answers the question in the verdict
 
-Speed is stack depth: anydoc is a single-pass native Rust binary; ODL pays ~1 s of JVM startup even in local mode, and hybrid traverses CLI→Java→HTTP→Python→PyTorch. Tables are a difference in philosophy: anydoc reconstructs columns from the **coordinate geometry of the text layer**, so it wins whenever the coordinates line up — borders or not. ODL's default is border-line detection, which loses on borderless tables by construction; hybrid renders the page to an image and re-recognizes it with a vision model — **throwing away the answer key it already has (the text layer) to re-guess it from pixels.** That architecture exists to cover scanned documents, which have no text layer, in the same pipeline — and the design pays for it on born-digital documents. One more thing: deterministic geometry fails loudly (a table collapses into a paragraph — you see it), ML fails quietly (a cell loses a phrase — you don't). It also explains why the editor's earlier ODL experience was fine: on bordered tables — most government and institutional documents — default mode does its job. Our document just happened to be borderless, which means "their benchmark does not represent this document" cuts both ways.
+The speed gap is structural. anydoc is one finished program that opens the file, reads it, and is done — no warm-up, no middlemen, so it finishes in the blink of an eye. ODL is a Java program, which means even local mode has to wake up its runtime (the JVM) first. Think of a car: one second to start the engine, a tenth of a second to drive. Convert a thousand files and you start the engine once, fine — convert one file and the engine start *is* most of your time. Hybrid mode is heavy twice over. It's a relay: the Java program doesn't do the work itself but phones the document over (HTTP) to a separate AI server — and that AI doesn't read the PDF's text data at all. It **takes a picture of the page and figures out "that's a table, that's a heading" the way you'd read a photo.** Vision models like that were built for GPUs; on a CPU-only machine, one page takes tens of seconds.
+
+Tables split at the same fault line. anydoc looks at the text coordinates and notices the characters standing in neat vertical columns — no borders needed, alignment is enough. ODL's default mode hunts for border lines, so a borderless table defeats it by construction; hybrid looks at the photo and, while guessing, dropped a cell. In one line: **anydoc reads the document; hybrid looks at it.** Our document was a born-digital PDF with its text data fully intact — there was never a reason to photograph it and guess. The one place "looking" earns its keep is scanned documents, which have no text data at all — which is exactly why the scanned-PDF slot in the verdict table above is the one slot ODL took.
+
+The failures differ in character, too. Deterministic geometry fails loudly — a table collapses into a paragraph and anyone can see it. AI fails quietly — a phrase vanishes from one cell while the table still looks fine. It also explains why the editor's earlier ODL experience was fine: on bordered tables — most government and institutional documents — default mode does its job. Our document just happened to be borderless, which means "their benchmark does not represent this document" cuts both ways.
 
 ---
 

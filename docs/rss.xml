@@ -5,8 +5,22 @@
     <link>https://yusin.kim/</link>
     <description>Measurements and notes on AI agents, tooling, and research workflow, written by a physician-researcher.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 08 Aug 2026 07:17:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 09 Aug 2026 13:46:41 +0000</lastBuildDate>
     <atom:link href="https://yusin.kim/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>벤치마크 1위끼리 붙였다: 한컴 OpenDataLoader-PDF vs anydoc, 같은 한국어 문서</title>
+      <link>https://yusin.kim/posts/opendataloader-vs-anydoc-ko/</link>
+      <guid isPermaLink="true">https://yusin.kim/posts/opendataloader-vs-anydoc-ko/</guid>
+      <pubDate>Sun, 09 Aug 2026 00:00:00 +0000</pubDate>
+      <description>PDF 벤치마크 1위를 주장하는 한컴의 OpenDataLoader-PDF를 1호와 같은 한국어 고문 문서로 실측했다. 한국 회사의 도구는 한국어 Windows에서 먼저 죽었다.</description>
+    </item>
+    <item>
+      <title>Two #1-benchmark claims walk into the same Korean document: Hancom&#x27;s OpenDataLoader-PDF vs anydoc</title>
+      <link>https://yusin.kim/posts/opendataloader-vs-anydoc/</link>
+      <guid isPermaLink="true">https://yusin.kim/posts/opendataloader-vs-anydoc/</guid>
+      <pubDate>Sun, 09 Aug 2026 00:00:00 +0000</pubDate>
+      <description>Hancom&#x27;s OpenDataLoader-PDF claims first place on open-source PDF benchmarks. We ran it against the same Korean torture document as issue one. The Korean company&#x27;s tool died on Korean Windows first.</description>
+    </item>
     <item>
       <title>anydoc: 어떤 문서든 넣으면 마크다운 — 한국어 문서를 넣어봤다</title>
       <link>https://yusin.kim/posts/anydoc-korean-documents-ko/</link>
