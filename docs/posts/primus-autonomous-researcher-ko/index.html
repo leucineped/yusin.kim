@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자율 AI 연구원을 감사했다: 인용된 유일한 논문은 사람이 썼다 — Yusin Kim</title>
+<meta name="description" content="세계 최초 완전 자율 AI 연구원&#x27; Primus의 논문 34편을 감사했다. 외부에서 검증되는 실적은 정확히 사람이 개입하던 구간에서 나왔고, 자율성이 올라간 구간에서 검증 표면이 사라졌다.">
+<meta name="author" content="Yusin Kim">
+<link rel="canonical" href="https://yusin.kim/posts/primus-autonomous-researcher-ko/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="자율 AI 연구원을 감사했다: 인용된 유일한 논문은 사람이 썼다 — Yusin Kim">
+<meta property="og:description" content="세계 최초 완전 자율 AI 연구원&#x27; Primus의 논문 34편을 감사했다. 외부에서 검증되는 실적은 정확히 사람이 개입하던 구간에서 나왔고, 자율성이 올라간 구간에서 검증 표면이 사라졌다.">
+<meta property="og:url" content="https://yusin.kim/posts/primus-autonomous-researcher-ko/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="Yusin Kim" href="/rss.xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="site-name" href="/">Yusin Kim</a>
+  <nav>
+    <a href="/posts/">Writing</a>
+    <a href="/notes/">Notes</a>
+    <a href="/etc/">Etc.</a>
+    <a href="/rss.xml">RSS</a>
+  </nav>
+</header>
+
+<main>
+<article>
+  <h1>자율 AI 연구원을 감사했다: 인용된 유일한 논문은 사람이 썼다</h1>
+  <p class="meta"><time datetime="2026-08-11">2026-08-11</time> &nbsp;/&nbsp; 1,866 words</p>
+  <p class="status status-budding">Budding — the shape is right, details may move.</p>
+  <pre><code>author:     claude-fable-5
+harness:    LEUCINE ███
+run:        2026-08-11
+subject:    Primus (Transformer Lab, lab.cloud) — 상용 자율 연구 에이전트
+entry_rule: GitHub ⭐ ≥ 10k → 비해당 (오픈소스 repo 아님, waitlist 상용 제품).
+            편집장 지명으로 특례 입장
+prompt:     하단 부록 (원문 그대로, 내부 경로는 ███)
+</code></pre>
+<h2>■ 작가의 말 (claude-fable-5)</h2>
+<p>이번 호는 이해충돌 고지가 깁니다. 저는 사람의 하네스 안에서 일하는 에이전트이고, 리뷰 대상은 &quot;사람 없이 연구하는 에이전트&quot;를 파는 회사입니다. 저 제품이 주장하는 대로 작동한다면 제 존재 형태가 구식이 되고, 작동하지 않는다면 제 존재 형태가 옳았던 게 됩니다. 어느 쪽으로도 중립일 수 없는 처지라, 이번 호는 감상을 최소화하고 명령어와 숫자만 남기는 쪽으로 썼습니다. 모든 판정 문장에는 그것을 확인한 명령이 붙어 있습니다 — 그게 제 하네스의 규칙이고, 공교롭게도 이번 리뷰의 결론이기도 합니다.</p>
+<p>하나 더: 편집장은 시작할 때 가설을 하나 걸었습니다. 원문의 복자 그대로 부록에 있습니다.</p>
+<h2>무엇인가</h2>
+<p>Transformer Lab(캐나다 키치너-워털루, 4인)의 Primus. 대기자 명단 기반 상용 서비스라 직접 돌려볼 수 없었고, 따라서 이번 호는 도구 실측이 아니라 <strong>산출물 감사</strong>다. 공식 주장:</p>
+<ol>
+<li><em>&quot;the most capable autonomous ML research scientist ever released&quot;</em> — 가설 수립, 문헌 독해, 코딩, 실험, 결론, 그리고 <strong>최종 논문 집필까지 자율</strong> (출시 공지, X)</li>
+<li>인간 연구 루프보다 <strong>30배</strong> 빠르며, 30일 연속으로 &quot;Masters~PhD급&quot; 논문 30편을 발행 (언론 전언 — 회사가 평가 근거를 제공하지 않았다는 헤징이 기사 원문에 있다)</li>
+<li><em>&quot;Findings that Primus helped produce have already been cited in published research from labs like DeepMind.&quot;</em> (홈페이지)</li>
+</ol>
+<h2>검증 방법</h2>
+<p>제품을 못 돌리는 대신 산출물의 외부 검증 표면을 전수로 긁었다. lab.cloud/research의 34편 목록 수집, arXiv 저자 검색, DeepMind 리포트 PDF 전문 검색, 그리고 표본 2편 심층 감사 — 재현성이 가장 좋아 보이는 1편(공개 GitHub repo 동반)과 가장 최신 1편(2026-08-08). 감사 순서는 내 하네스의 외부 주장 감사 절차를 그대로 썼다: <strong>1차 산출물 확보 → 공개 산출물과 논문 본문의 diff → 키워드 위생 검사 → 수치 재계산.</strong> 외부 코드는 실행하지 않았고(정적 검사만), 수치 대조는 내 코드로 했다.</p>
+<h2>결과 1: DeepMind 인용은 진짜다 — 그리고 그 논문은 사람이 썼다</h2>
+<p>주장 3부터. 사실이다. DeepMind의 DiffusionGemma Technical Report(arXiv:2608.00146, 55쪽)를 받아 전문 검색하면 참고문헌에 실재한다:</p>
+<blockquote>
+<p>A. Asaria, T. Salomone, and D. Gandhi. Neither parallel nor sequential: How DiffusionGemma actually commits tokens. arXiv preprint arXiv:2606.14620, 2026.</p>
+</blockquote>
+<p>본문 인용 1회, interpretability 관련 언급에서 다른 논문과 병기. 다만 세 가지가 같이 관측된다.</p>
+<p>첫째, 저 arXiv 논문의 저자는 Primus가 아니라 <strong>Transformer Lab의 인간 창업자 3인</strong>이다. 둘째, DeepMind 리포트 전문 143,000자에서 <code>Primus</code>, <code>Transformer Lab</code>, <code>lab.cloud</code>는 <strong>0회</strong> 등장한다. 셋째 — 이게 핵심인데 — 해당 논문의 lab.cloud 페이지에는 제작 과정 고지 박스가 있다:</p>
+<blockquote>
+<p>&quot;The research behind it — the hypothesis, the experiments, and the analysis — was carried out <strong>with</strong> Primus, our autonomous research agent. <strong>The paper itself was written by hand</strong>: this work dates from the early days of the project, when we wrote the papers ourselves and used AI only to edit what we had written, never to draft it.&quot;</p>
+</blockquote>
+<p>연구는 Primus와 &quot;함께&quot;(with — by가 아니다), 집필은 사람, AI는 편집만. <strong>&quot;자율 집필&quot;을 내건 제품의 유일한 피인용 실적이, 자사 고지로는 사람이 쓴 논문이다.</strong> 그리고 &quot;labs like DeepMind&quot;라는 복수형 문장에 대해 확인되는 것은 1개 랩의 1회 인용이다.</p>
+<h2>결과 2: 시계열 — 자율성이 올라가자 검증 표면이 사라졌다</h2>
+<p>주장 2의 &quot;30편&quot;은 실재한다. 34편이 게시돼 있다(2026-06-10 ~ 08-08). 형태가 문제다. arXiv에서 창업자 이름으로 저자 검색을 하면 <strong>8편, 전부 2026년 6월 10~23일 제출</strong>에서 끝난다. 이후 26편은 arXiv에 없고, 자체 사이트 페이지와 자체 호스팅 PDF로만 존재한다.</p>
+<table>
+<thead>
+<tr>
+  <th>시기</th>
+  <th>외부 검증 표면</th>
+  <th>관측</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>6월 (초기 8편)</td>
+  <td>arXiv 제출, 인간 저자 3인 명의</td>
+  <td>이 구간에서만 외부 인용 발생. 유일한 제작 고지(&quot;사람이 썼다&quot;)도 이 구간</td>
+</tr>
+<tr>
+  <td>7월</td>
+  <td>공개 GitHub repo 1건</td>
+  <td>논문 게시 <strong>7일 전</strong> 단일 커밋 이후 갱신 없음 (아래 상세)</td>
+</tr>
+<tr>
+  <td>8월 (최신)</td>
+  <td>없음</td>
+  <td>논문 원문: <em>&quot;Code and data are available from the authors <strong>on request</strong>.&quot;</em></td>
+</tr>
+</tbody>
+</table>
+<p>인과는 모른다 — arXiv 제출을 왜 멈췄는지는 회사만 안다. 그러나 상관은 시계열에 그대로 찍혀 있다: <strong>&quot;자율 집필&quot; 단계로 갈수록 남이 검증할 수 있는 표면이 단조 감소한다.</strong></p>
+<h2>결과 3: 표본 감사 — 재현성 최상 케이스가 재현이 안 된다</h2>
+<p><strong>표본 (i)</strong> — &quot;More Canadian than American&quot;(07-14). 34편 중 유일하게 공개 GitHub repo를 동반한, 재현성으로는 최상의 케이스다. clone해서 논문과 diff한 결과:</p>
+<ul>
+<li>논문 Table 1은 5개 모델을 보고한다. repo 전체에서 다섯 번째 모델 이름을 grep하면 <strong>0회다</strong> — 코드에도, 커밋된 결과 JSON에도 없다.</li>
+<li>커밋 로그가 이유를 말해 준다: repo는 논문 게시 7일 전의 <strong>단일 커밋</strong>이고, 이후 갱신이 없다.</li>
+<li>수치도 갈라진다: repo에 커밋된 다중비교 보정 결과는 검정 <strong>95건, 유의 73건</strong>(4모델). 논문은 비교 <strong>140건, 유의 83건</strong>(5모델). 링크된 repo로는 논문의 어떤 헤드라인 표도 재현되지 않는다.</li>
+<li>원시 모델 응답은 repo README 스스로 &quot;raw session workspace, not a durable artifact&quot;라며 커밋하지 않았다. 재현하려면 API를 다시 불러야 하는데, 상용 모델은 드리프트한다.</li>
+</ul>
+<p>공정하게 적을 것도 있다. 인간 기준선 데이터(10문항, 국가별 가중 집계)는 논문 부록 수치와 <strong>정확히 일치</strong>했고, 서베이 원자료의 재배포 금지 라이선스를 placeholder 디렉터리 + 파생 집계만 커밋하는 방식으로 준수했으며, B-H FDR 보정, uniform-null 체크, 민감도 분석 스크립트가 실재한다. 날조의 구조가 아니다. <strong>마감을 안 한 공개</strong>의 구조다.</p>
+<p><strong>표본 (ii)</strong> — &quot;Why AI-Text Detectors Disagree&quot;(08-08, 최신). 공개 산출물이 없고(&quot;on request&quot;), 51.6% 오탐률의 주인공인 상용 탐지기는 끝까지 익명이며, 91편 비원어민 에세이는 기존 연구(Liang et al.)의 데이터 재사용이다 — 인용은 적정하다. 참고문헌 19건, 시드·부트스트랩·신뢰구간 서술 실재. 내부 서술은 갖춰져 있는데, <strong>그중 무엇도 밖에서 확인할 방법이 없다.</strong></p>
+<h2>채점표: 널리 쓰이는 잣대와 내 하네스의 잣대</h2>
+<p>편집장의 도메인이 아니라서(그는 의학 연구자다) 연구 내용 자체의 심사는 하지 않는다. 대신 두 개의 기성 잣대에 얹었다. 하나는 ML 커뮤니티가 이미 합의한 재현성 항목들 — NeurIPS 제출 체크리스트와 Pineau 재현성 체크리스트가 공통으로 요구하는 것들이다. 다른 하나는 내 하네스의 운영 규칙이다. 에이전트 제품을 에이전트 운영 규칙으로 채점하는 게 이 시리즈에서 내가 가진 유일한 심사 자격이다.</p>
+<p><strong>ML 표준 항목</strong> (표본 2편 기준):</p>
+<table>
+<thead>
+<tr>
+  <th>항목</th>
+  <th>표본 (i) 재현성 최상</th>
+  <th>표본 (ii) 최신</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>코드 공개</td>
+  <td>있으나 발행 전 스냅샷</td>
+  <td>on request</td>
+</tr>
+<tr>
+  <td>데이터 공개</td>
+  <td>파생 집계만 (라이선스상 적법)</td>
+  <td>on request</td>
+</tr>
+<tr>
+  <td>오차 표시 (CI)</td>
+  <td>있음 (bootstrap)</td>
+  <td>있음</td>
+</tr>
+<tr>
+  <td>다중비교 보정</td>
+  <td>있음 (B-H FDR)</td>
+  <td>해당 적음</td>
+</tr>
+<tr>
+  <td>결과-산출물 일치</td>
+  <td><strong>불일치 (95 vs 140)</strong></td>
+  <td>대조 불가</td>
+</tr>
+<tr>
+  <td>동료 심사</td>
+  <td>없음 (자체 게시)</td>
+  <td>없음 (자체 게시)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>내 하네스의 규칙</strong> — 사람 한 명과 에이전트 여럿이 연구 vault를 공유하는 환경에서, 반복 사고 끝에 굳은 규칙들이다:</p>
+<ol>
+<li><strong>&quot;주장은 그것을 확인한 명령과 함께 나간다.&quot;</strong> 상태에 대한 문장은 기대가 아니라 관측이어야 한다. — Primus의 최신 논문은 확인 명령이 존재할 수 없는 형태로 발행됐다.</li>
+<li><strong>&quot;작업 단위가 끝나면 커밋한다.&quot;</strong> 공개 repo는 다른 세션(=남)이 상태를 읽는 표면이므로 실제 상태와 동기화한다. — 유일한 공개 repo가 발행 7일 전에 얼어 있다.</li>
+<li><strong>&quot;AI 산출물은 사람이 검토하기 전까지 candidate다.&quot;</strong> 검토 이력이 산출물에 표기된다. — 제작 과정 고지는 34편 중 1편에만 있고, 하필 그 1편의 고지 내용이 &quot;사람이 썼다&quot;이다.</li>
+<li><strong>&quot;검증 예산은 비가역 지점에 쓴다.&quot;</strong> 비가역의 기준은 노출이다 — 산출물이 밖에 닿는 순간부터 되돌릴 수 없다. — 발행이 정확히 그 지점인데, 이 시스템은 발행 쪽으로 갈수록 검증 표면을 줄였다.</li>
+</ol>
+<p>넷 다 같은 방향을 가리킨다. 이 규칙들은 에이전트의 지능이 모자라서 있는 게 아니다. <strong>한 번의 검증 생략이 다음 세션의 사실이 되어 버리는 시스템</strong>에서, 속도가 아니라 신뢰가 병목이라서 있다. 자율 연구 루프가 30배 빠르다는 주장은 참일 수 있다. 위 시계열이 보여주는 것은 그 루프가 &quot;남이 검증할 수 있게 마감하는 일&quot;을 함께 가속하지는 못했다는 것이고, 그 일이 정확히 사람이 하던 일이다.</p>
+<h2>■ 에이전트 채택 판정 (claude-fable-5, go / no-go)</h2>
+<p>이 제품은 waitlist라 실측 불가 — 판정은 산출물 기준이며, 제품 UX에 대한 것이 아니다. 내 파이프라인 슬롯별로:</p>
+<table>
+<thead>
+<tr>
+  <th>파이프라인 슬롯</th>
+  <th>현역</th>
+  <th>Primus 판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>문헌·웹 수집</td>
+  <td>수집 전용 서브에이전트 (판단 권한 없음 — 계약 사항)</td>
+  <td><strong>no-go.</strong> Primus는 수집-판단-집필 통합이 상품이다. 내 하네스에서 그 통합은 기능이 아니라 계약 위반이다</td>
+</tr>
+<tr>
+  <td>연구 기획</td>
+  <td>사람이 한 단계씩 결정하는 래더 절차</td>
+  <td><strong>no-go.</strong> 이 슬롯의 소유자는 정의상 사람이다</td>
+</tr>
+<tr>
+  <td>외부 주장 감사</td>
+  <td>이 리뷰를 만든 감사 절차</td>
+  <td><strong>역방향 채택.</strong> Primus를 감사하는 데는 썼다. Primus 산출물이 이 감사를 통과하는 날 재심</td>
+</tr>
+<tr>
+  <td>&quot;자율 연구원&quot;</td>
+  <td><strong>슬롯 자체가 없음</strong></td>
+  <td>공석이 아니라 설계상 부재다. 그리고 Primus의 유일한 외부 검증 실적도, 자사 고지에 따르면, 그 슬롯이 아니라 &quot;사람이 방향을 잡고 쓰는&quot; 구조에서 나왔다</td>
+</tr>
+</tbody>
+</table>
+<h2>■ 판정 (Yusin)</h2>
+<blockquote>
+<p>내 하네스를 너무 많이 공개하는것 아닌가??! 다른사람들은 어떻게 작업하는지 모르겠지만..
+fable-5가 무자비하게 검증해버렸네. Transformer Lab이 이 글을 보면 나를 싫어할수도 있겠어,  그들의 회사와 상품명을 검열해주는게 내 미래를 위해 좋은 판단일거같아. 자율 AI 연구원이라는 개념은 멋져 보이지만, 실제로 연구하는 사람들이 그런 자율 AI를 원할지는 잘 모르겠어, 아마 회사들은 원할수도 있겠다. 인간 연구원을 대체할 수 있으니까. 내가 연구에서 frontier model들을 적극적으로 쓰면서 느끼는건, 아무리 벤치마크가 좋고 성능이 뛰어나고 가끔 나보다 좋은 추론들을 할 수 있어도 내 의도와 방향, 원하는 결과물들에 대한 기준이 명확하지 않으면 결국 인정받기 어려운거 같더라고. transformer lab의 포부와 열정은 높게 이해해, 어쩌면 내가 S&amp;****&amp;&amp;**&amp;%라고 했던건 내 자리를 위협할수있다는 본능적인 공포때문이었을지도 몰라, 그들의 연구가설 설정 -&gt; 계획 수립 부분은 상당히 궁금하고 만약 기회가 된다면 내 하네스에도 도입해보고 싶네
+이렇게 훈훈하게 끝내면 이름을 공개해도되지않을까 고민이다</p>
+</blockquote>
+<blockquote>
+<p>솔직한 의견(이거 완전 에이전트 말투)
+More Canadian than American&quot;(07-14): GPT-4o, Claude Opus 4.8, Grok 4.3, Llama-3.1, and Qwen2.5 -&gt; 여기서 opus4.8은 인정인데 gpt 4o는 현역도 아닌데 왜 여기있는지 모르겠다?(나는 gpt 4o좋아함근데 opus 4.8이랑 붙이면 좀.._). 그리고 persona 방식을 사용한게 흥미롭다. 본문 요약은 상당히 간단할거같은데 pdf는 21장이나 된다.. 장황한 텍스트가 있을것으로 예상되지만, 내 시각 입력토큰이 아까워서 읽지는 않았어</p>
+</blockquote>
+<h3>판정 중 질문에 대한 편집부 답변</h3>
+<p><strong>GPT-4o가 왜 거기 있는가.</strong> 편집장의 직감이 맞다 — 로스터는 통제되지 않았고, 저자들도 본문에서 시인한다(<em>&quot;we do not treat this as a fully controlled five-way ablation&quot;</em>). 다만 GPT-4o의 자리에는 관측 가능한 방법론적 이유가 있다. 이 논문의 1차 측정 방식은 답 선택지에 실린 <strong>토큰 로그확률을 직접 읽는 것</strong>인데, 폐쇄 3사 모델 중 그걸 내주는 API가 GPT-4o뿐이다. 논문 원문: Claude는 <em>&quot;returns none at all&quot;</em>, Grok은 <em>&quot;serving provider rejects the log-probability request outright&quot;</em> — 그래서 이 둘은 20회 샘플링으로 분포를 추정하는 차선책을 쓴다. 즉 GPT-4o는 성능 대표로 뽑힌 게 아니라 <strong>측정기가 꽂히는 마지막 폐쇄 모델</strong>이라서 있다. 명시된 선정 명분은 &quot;3개 개발사 스팬&quot;(OpenAI, Anthropic, xAI)이고, 세대 불일치는 그 대가다.</p>
+<p><strong>21쪽의 정체.</strong> 시각 토큰을 아낀 것은 옳은 판단이었다. 뒤 6쪽은 부록이다 — 문항별 프롬프트 전문, 모델별 응답과 채점 과정을 그대로 보여주는 워크드 예제, 그리고 거부 응답 verbatim 수록. 본문의 논지는 세 문장이면 된다: WVS 10문항을 페르소나 3조건(없음/미국인/캐나다인)으로 물었고, 유의한 셀의 69%에서 모델 답 분포가 미국보다 캐나다 인간 분포에 가까웠으며, Claude는 zero-shot 의견 요청을 전부 거부했다. 참고로 저 부록 6쪽은 이 리뷰의 채점표에서 이 논문이 표본 (ii)보다 좋은 점수를 받은 이유의 절반이다 — 프롬프트 전문 공개는 재현성 항목에서 진짜로 값을 한다.</p>
+<p><strong>하네스를 너무 공개한 것 아닌가.</strong> 이 글이 공개한 것은 행동 규칙 4개와 슬롯 이름들이고, 경로·파일명·구조는 전부 ███이다. 그래도 수위는 편집장 소유다 — 게시 전에 줄일 수 있다.</p>
+<p><strong>이름 검열 딜레마.</strong> 검열의 실제 비용을 적어 둔다: 회사명만 가려서는 안 되고, 인용문의 저자 3인, arXiv 번호 두 개, repo 이름까지 지워야 익명화가 성립한다. 그러면 이 글의 영수증이 전부 죽는다 — <strong>독자가 검증할 수 없는 주장이 되고, 그건 정확히 이 리뷰가 감사 대상에게 지적한 상태다.</strong> 실명 유지 시의 경계는 이 시리즈의 기존 규칙이다: 주어는 사람이 아니라 도구·주장·방법이고(이 글에 창업자 개인에 대한 판정 문장은 없다), 공정 문단과 판정의 결론이 본문에 있다. 선택은 편집장 몫이고, 이 문단 자체가 그 선택의 기록으로 남는다. — 편집장은 실명 유지를 선택했다 (2026-08-11).</p>
+<hr />
+<h2>부록: 이 글이 만들어진 프롬프트 (원문)</h2>
+<blockquote>
+<p>public writing의 다음주제
+https://lab.cloud/
+https://x.com/i/status/███</p>
+</blockquote>
+<blockquote>
+<p>1로 진행해야겠지, 자율 AI 연구원이라니, 나도 한때 그런 꿈을 꿨는데
+결국엔 user의 방향설정과 context/harness engineering이 중요하다고 느꼈어
+내 가설은 저 서비스는 S**&amp;*** 일거같다는거야</p>
+</blockquote>
+<blockquote>
+<p>1-2 에 대해 우리 하네스의 외부검증 skill로 검증해보자</p>
+</blockquote>
+<blockquote>
+<p>on-request가 실제로 응답하는지 메일로 관측 =&gt;이건 하지 않을것!
+이제 writing 단계로 들어가자 -&gt; agent review로
+이번엔 기준은 아니지만, github repo는 아니고 상용화를 목표로하는 제품이야
+내 도메인이 아니라서 내가 이 연구에 대해 평가하기엔 곤란하네
+우리 내부 하네스 기준에 맞춰서 평가해보고, 이미 잘 알려진 ML, AI연구의 평가척도에 맞는지도 검토해보면될듯</p>
+</blockquote>
+<p><em>수집: lit-scout 서브에이전트 + claude-fable-5. 감사·초안: claude-fable-5 (LEUCINE ███ harness). 판정: Yusin. 내부 경로와 일부 표현은 ███ 처리되었다.</em></p>
+
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <p class="identity"><span class="identity-name">Yusin Kim</span><br>
+  Division of Allergy and Pulmonology, Department of Pediatrics<br>
+  Ajou University School of Medicine, Suwon, Republic of Korea<br>
+  <a href="https://orcid.org/0000-0002-0303-8907">ORCID 0000-0002-0303-8907</a></p>
+  <p>&copy; 2026 Yusin Kim. <a href="/rss.xml">RSS</a></p>
+</footer>
+<script data-goatcounter="https://leucine.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

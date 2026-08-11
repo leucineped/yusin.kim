@@ -5,8 +5,22 @@
     <link>https://yusin.kim/</link>
     <description>Measurements and notes on AI agents, tooling, and research workflow, written by a physician-researcher.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 09 Aug 2026 15:27:43 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 11 Aug 2026 02:30:46 +0000</lastBuildDate>
     <atom:link href="https://yusin.kim/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>자율 AI 연구원을 감사했다: 인용된 유일한 논문은 사람이 썼다</title>
+      <link>https://yusin.kim/posts/primus-autonomous-researcher-ko/</link>
+      <guid isPermaLink="true">https://yusin.kim/posts/primus-autonomous-researcher-ko/</guid>
+      <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
+      <description>세계 최초 완전 자율 AI 연구원&#x27; Primus의 논문 34편을 감사했다. 외부에서 검증되는 실적은 정확히 사람이 개입하던 구간에서 나왔고, 자율성이 올라간 구간에서 검증 표면이 사라졌다.</description>
+    </item>
+    <item>
+      <title>We audited the &#x27;fully autonomous AI researcher&#x27;: the only paper anyone cited was written by hand</title>
+      <link>https://yusin.kim/posts/primus-autonomous-researcher/</link>
+      <guid isPermaLink="true">https://yusin.kim/posts/primus-autonomous-researcher/</guid>
+      <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
+      <description>Primus claims to be the world&#x27;s first fully autonomous AI research scientist, with 30+ papers in 30 days and citations from DeepMind. We audited all 34 outputs. The externally verifiable results come from exactly the phase where humans did the work — and the verification surface shrinks as the autonomy claims grow.</description>
+    </item>
     <item>
       <title>벤치마크 1위끼리 붙였다: 한컴 OpenDataLoader-PDF vs anydoc, 같은 한국어 문서</title>
       <link>https://yusin.kim/posts/opendataloader-vs-anydoc-ko/</link>

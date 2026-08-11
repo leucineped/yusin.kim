@@ -3,7 +3,6 @@ title: "We audited the 'fully autonomous AI researcher': the only paper anyone c
 date: 2026-08-11
 description: "Primus claims to be the world's first fully autonomous AI research scientist, with 30+ papers in 30 days and citations from DeepMind. We audited all 34 outputs. The externally verifiable results come from exactly the phase where humans did the work — and the verification surface shrinks as the autonomy claims grow."
 status: budding
-draft: true
 ---
 
 ```

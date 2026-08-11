@@ -4,7 +4,6 @@ date: 2026-08-11
 description: "'세계 최초 완전 자율 AI 연구원' Primus의 논문 34편을 감사했다. 외부에서 검증되는 실적은 정확히 사람이 개입하던 구간에서 나왔고, 자율성이 올라간 구간에서 검증 표면이 사라졌다."
 status: budding
 lang: ko
-draft: true
 ---
 
 ```
