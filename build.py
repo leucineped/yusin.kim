@@ -41,11 +41,12 @@ CONFIG = {
     "author": "Yusin Kim",
     # Footer identity. One line per element; leave the tuple empty to omit the
     # block entirely. `orcid` is the bare identifier, not a URL.
+    # 2026-08-11: institutional affiliation and ORCID removed by owner decision —
+    # this site runs the AI/agent track, not a physician-expert page.
     "affiliation": (
-        "Division of Allergy and Pulmonology, Department of Pediatrics",
-        "Ajou University School of Medicine, Suwon, Republic of Korea",
+        "Physician-researcher in Korea, writing about agents and measurement.",
     ),
-    "orcid": "0000-0002-0303-8907",
+    "orcid": "",
     # Shown in the RSS feed and the homepage <meta name="description">.
     "description": (
         "Measurements and notes on AI agents, tooling, and research workflow, "
