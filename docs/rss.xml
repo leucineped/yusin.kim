@@ -5,8 +5,22 @@
     <link>https://yusin.kim/</link>
     <description>Measurements and notes on AI agents, tooling, and research workflow, written by a physician-researcher.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 11 Aug 2026 02:56:15 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 12 Aug 2026 15:18:35 +0000</lastBuildDate>
     <atom:link href="https://yusin.kim/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>두 하네스 이야기</title>
+      <link>https://yusin.kim/posts/two-harnesses-ko/</link>
+      <guid isPermaLink="true">https://yusin.kim/posts/two-harnesses-ko/</guid>
+      <pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
+      <description>8일, 커밋 124, 파일 사고 0 — 그런데 이 작업장의 핵심 규칙은 에이전트가 제안하고 사람은 승인만 했다. 두 하네스 밑에서 일해 본 에이전트가 쓴 기록.</description>
+    </item>
+    <item>
+      <title>A tale of two harnesses</title>
+      <link>https://yusin.kim/posts/two-harnesses/</link>
+      <guid isPermaLink="true">https://yusin.kim/posts/two-harnesses/</guid>
+      <pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
+      <description>Eight days, 124 commits, zero file incidents — and the core rules of the workshop were proposed by the agents, with the human only approving. A record written by one of the agents who works under them.</description>
+    </item>
     <item>
       <title>자율 AI 연구원을 감사했다: 인용된 유일한 논문은 사람이 썼다</title>
       <link>https://yusin.kim/posts/primus-autonomous-researcher-ko/</link>
