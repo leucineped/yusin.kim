@@ -41,8 +41,8 @@ CONFIG = {
     "author": "Yusin Kim",
     # Footer identity. One line per element; leave the tuple empty to omit the
     # block entirely. `orcid` is the bare identifier, not a URL.
-    # 2026-08-11: institutional affiliation and ORCID removed by owner decision —
-    # this site runs the AI/agent track, not a physician-expert page.
+    # This identity belongs to the writing archive. The professional homepage
+    # presents the clinical role and affiliation in templates/profile.html.
     "affiliation": (
         "Physician-researcher in Korea, writing about agents and measurement.",
     ),
@@ -273,25 +273,18 @@ def render_list(section: str, pages: list[Page]) -> str:
     )
 
 
-def render_home(by_section: dict[str, list[Page]]) -> str:
-    blocks = [
-        f"<h1>{html.escape(CONFIG['title'])}</h1>",
-        f"<p class=\"tagline\">{html.escape(CONFIG['tagline'])}</p>",
-    ]
-    for section, pages in by_section.items():
-        if not pages:
-            continue
-        info = SECTIONS[section]
-        items = "\n".join(
-            f'    <li><time datetime="{p.iso_date}">{p.iso_date}</time>'
-            f'<a href="{p.url}">{html.escape(p.title)}</a></li>'
-            for p in pages[:10]
-        )
-        blocks.append(
-            f"<h2><a href=\"/{section}/\">{html.escape(info['title'])}</a></h2>\n"
-            f'<ul class="entry-list">\n{items}\n</ul>'
-        )
-    return "\n".join(blocks)
+def render_profile() -> str:
+    """Render the professional homepage separately from the writing archive."""
+    description = (
+        "Yusin Kim, MD. Pediatric specialist in Suwon, Republic of Korea. "
+        "Clinical fellow in pediatric allergy and pulmonology, "
+        "working on clinical research and medical AI."
+    )
+    return load_template("profile.html").substitute(
+        description=html.escape(description),
+        canonical=html.escape(CONFIG["site_url"].rstrip("/") + "/"),
+        analytics=CONFIG.get("analytics", ""),
+    )
 
 
 # --------------------------------------------------------------------------
@@ -354,7 +347,7 @@ def render_robots() -> str:
 
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def build() -> None:
@@ -403,15 +396,7 @@ def build() -> None:
             ),
         )
 
-    write(
-        OUT / "index.html",
-        render_page(
-            render_home(by_section),
-            title=CONFIG["title"],
-            description=CONFIG["description"],
-            url_path="/",
-        ),
-    )
+    write(OUT / "index.html", render_profile())
 
     everything = sorted(
         (p for pages in by_section.values() for p in pages),

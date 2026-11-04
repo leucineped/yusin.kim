@@ -1,57 +1,167 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yusin Kim</title>
-<meta name="description" content="Measurements and notes on AI agents, tooling, and research workflow, written by a physician-researcher.">
-<meta name="author" content="Yusin Kim">
-<link rel="canonical" href="https://yusin.kim/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Yusin Kim">
-<meta property="og:description" content="Measurements and notes on AI agents, tooling, and research workflow, written by a physician-researcher.">
-<meta property="og:url" content="https://yusin.kim/">
-<meta name="twitter:card" content="summary">
-<link rel="alternate" type="application/rss+xml" title="Yusin Kim" href="/rss.xml">
-<link rel="stylesheet" href="/static/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Yusin Kim, MD</title>
+  <meta name="description" content="Yusin Kim, MD. Pediatric specialist in Suwon, Republic of Korea. Clinical fellow in pediatric allergy and pulmonology, working on clinical research and medical AI.">
+  <meta name="author" content="Yusin Kim">
+  <link rel="canonical" href="https://yusin.kim/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yusin Kim, MD">
+  <meta property="og:description" content="Yusin Kim, MD. Pediatric specialist in Suwon, Republic of Korea. Clinical fellow in pediatric allergy and pulmonology, working on clinical research and medical AI.">
+  <meta property="og:url" content="https://yusin.kim/">
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="Yusin Kim — Writing" href="/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/profile/styles.css">
+  <script src="/static/profile/story.js" type="module"></script>
 </head>
 <body>
-<header class="site-header">
-  <a class="site-name" href="/">Yusin Kim</a>
-  <nav>
-    <a href="/posts/">Writing</a>
-    <a href="/notes/">Notes</a>
-    <a href="/etc/">Etc.</a>
-    <a href="/rss.xml">RSS</a>
-  </nav>
-</header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top" aria-label="Yusin Kim, home">yusin.kim<span class="cursor" aria-hidden="true">_</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#publications">_Publications</a>
+      <a href="#presentations">_Presentations</a>
+      <a href="#clinical">_About</a>
+    </nav>
+  </header>
 
-<main>
-<h1>Yusin Kim</h1>
-<p class="tagline">A pediatric allergist, some coding agents, and an inappropriate amount of measurement.</p>
-<h2><a href="/posts/">Writing</a></h2>
-<ul class="entry-list">
-    <li><time datetime="2026-08-13">2026-08-13</time><a href="/posts/two-harnesses-ko/">두 하네스 이야기</a></li>
-    <li><time datetime="2026-08-13">2026-08-13</time><a href="/posts/two-harnesses/">A tale of two harnesses</a></li>
-    <li><time datetime="2026-08-11">2026-08-11</time><a href="/posts/primus-autonomous-researcher-ko/">자율 AI 연구원을 감사했다: 인용된 유일한 논문은 사람이 썼다</a></li>
-    <li><time datetime="2026-08-11">2026-08-11</time><a href="/posts/primus-autonomous-researcher/">We audited the &#x27;fully autonomous AI researcher&#x27;: the only paper anyone cited was written by hand</a></li>
-    <li><time datetime="2026-08-09">2026-08-09</time><a href="/posts/opendataloader-vs-anydoc-ko/">벤치마크 1위끼리 붙였다: 한컴 OpenDataLoader-PDF vs anydoc, 같은 한국어 문서</a></li>
-    <li><time datetime="2026-08-09">2026-08-09</time><a href="/posts/opendataloader-vs-anydoc/">Two #1-benchmark claims walk into the same Korean document: Hancom&#x27;s OpenDataLoader-PDF vs anydoc</a></li>
-    <li><time datetime="2026-08-08">2026-08-08</time><a href="/posts/anydoc-korean-documents-ko/">anydoc: 어떤 문서든 넣으면 마크다운 — 한국어 문서를 넣어봤다</a></li>
-    <li><time datetime="2026-08-08">2026-08-08</time><a href="/posts/anydoc-korean-documents/">anydoc says any document in, Markdown out. I fed it Korean documents.</a></li>
-    <li><time datetime="2026-08-03">2026-08-03</time><a href="/posts/i-set-the-wrong-question-for-the-model/">I set the wrong question for the model</a></li>
-</ul>
-<h2><a href="/notes/">Notes</a></h2>
-<ul class="entry-list">
-    <li><time datetime="2026-08-01">2026-08-01</time><a href="/notes/colophon/">Colophon</a></li>
-</ul>
-</main>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Yusin Kim <span class="degree">MD</span></h1>
+        <p class="hero-intro">Pediatric specialist in Suwon, Republic of Korea<br><span class="hero-specialty">Clinical fellow, pediatric allergy &amp; pulmonology</span></p>
+        <a class="text-link" href="#clinical">Explore my work <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-portrait" aria-hidden="true">
+        <div class="studio-mark"></div>
+        <img src="/static/profile/assets/dot_yusin3.jpg" alt="" width="560" height="700">
+        <span class="tiny-caption">Suwon, Republic of Korea</span>
+      </div>
+    </section>
 
-<footer class="site-footer">
-  <p class="identity"><span class="identity-name">Yusin Kim</span><br>
-  Physician-researcher in Korea, writing about agents and measurement.</p>
-  <p>&copy; 2026 Yusin Kim. <a href="/rss.xml">RSS</a></p>
-</footer>
+    <section class="record-section wrap" id="publications" aria-labelledby="publications-title">
+      <div class="section-heading">
+        <div><h2 id="publications-title">Publications<br><span class="soft">& abstracts</span></h2><p class="record-subject">Clinical pediatrics</p></div>
+        <a class="text-link" href="https://scholar.google.com/citations?user=jyeNhWAAAAAJ&amp;hl=ko" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="publication-list">
+        <li>
+          <div class="record-meta"><span>2026</span><span class="record-type">Journal article</span></div>
+          <div class="record-body">
+            <h3><a href="https://doi.org/10.4168/aard.2026.14.1.26" target="_blank" rel="noopener noreferrer">Low-dose oral immunotherapy for severe persistent cow’s milk allergy in school-aged children and adolescents <span aria-hidden="true">↗</span></a></h3>
+            <p class="authors"><strong>Yusin Kim</strong>, Hyesun Yu, Suyeon Lee, Kyunguk Jeong, Sooyoung Lee</p>
+            <p class="venue">Allergy Asthma & Respiratory Disease, 14(1), 26–33</p>
+          </div>
+        </li>
+        <li>
+          <div class="record-meta"><span>2026</span><span class="record-type">Journal article</span></div>
+          <div class="record-body">
+            <h3><a href="https://doi.org/10.3345/cep.2025.01417" target="_blank" rel="noopener noreferrer">Discordance between antibiotic therapy and recurrent urinary tract infections in young children with third-generation cephalosporin-resistant infections <span aria-hidden="true">↗</span></a></h3>
+            <p class="authors"><strong>Yusin Kim</strong>, Hyun A Lee, Gil Lee, Kyungseok Park, Ye Kyung Kim, Peong Gang Park</p>
+            <p class="venue">Clinical and Experimental Pediatrics, 69(3), 228–235 <span class="online-date">/ Online November 2025</span></p>
+          </div>
+        </li>
+        <li>
+          <div class="record-meta"><span>2026</span><span class="record-type">Conference abstract</span></div>
+          <div class="record-body">
+            <h3><a href="https://www.jacionline.org/article/S0091-6749(25)01887-1/abstract" target="_blank" rel="noopener noreferrer">Perilla Seed Allergy in Korean Children: Clinical Characteristics, Diagnostic Utility of the Skin Prick Test, and Follow up findings <span aria-hidden="true">↗</span></a></h3>
+            <p class="authors">Sooyoung Lee, Hyesun Yu, Gantulga Purevsan, Se-Ah Jeon, <strong>Yusin Kim</strong>, Kyunguk Jeong</p>
+            <p class="venue">Journal of Allergy and Clinical Immunology, 157(2), AB236</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="presentations wrap" id="presentations" aria-labelledby="presentations-title">
+      <div class="section-heading"><div><h2 id="presentations-title">Selected presentations</h2></div></div>
+      <ul class="presentation-list">
+        <li><span class="year">2026</span><div class="conference-name"><h3>KAAACI International Congress 2026</h3><p>The Korean Academy of Asthma, Allergy and Clinical Immunology</p></div><span class="city">Seoul</span><span class="presentation-type oral">Oral presentation</span></li>
+        <li><span class="year">2026</span><div class="conference-name"><h3>JSA/WAO/APAPARI Joint Congress 2026</h3></div><span class="city">Kyoto</span><span class="presentation-type">Poster</span></li>
+        <li><span class="year">2026</span><div class="conference-name"><h3>19th Congress of the Asian Society for Pediatric Research</h3><p>ASPR 2026 Seoul</p></div><span class="city">Seoul</span><span class="presentation-type">Poster</span></li>
+        <li><span class="year">2025</span><div class="conference-name"><h3>Asia Pacific Academy of Pediatric Allergy, Respirology, and Immunology Congress 2025</h3><p>APAPARI 2025, in conjunction with the 10th Indonesian Pediatric Allergy and Clinical Immunology Meeting</p></div><span class="city">Bali</span><span class="presentation-type">Poster</span></li>
+      </ul>
+    </section>
+
+    <section class="story" aria-labelledby="story-title">
+      <div class="story-intro wrap"><span class="section-code">_03 / A closer look</span><h2 id="story-title">A few parts<br>of what I do<span class="blue">_</span></h2></div>
+      <nav class="chapter-nav" aria-label="Areas of work">
+        <div class="wrap chapter-links">
+          <a href="#clinical" data-chapter-link="clinical" aria-current="location"><span>01</span> Clinical practice</a>
+          <a href="#food-allergy" data-chapter-link="food-allergy"><span>02</span> Clinical research</a>
+          <a href="#medical-ai" data-chapter-link="medical-ai"><span>03</span> Medical AI</a>
+          <a href="#building" data-chapter-link="building"><span>04</span> Building</a>
+        </div>
+        <div class="story-progress" aria-hidden="true"></div>
+      </nav>
+      <div class="story-layout wrap">
+        <div class="story-stage">
+          <div class="scene scene-clinical is-active" data-scene="clinical" aria-hidden="true">
+            <img class="hospital-backdrop" src="/static/profile/assets/hospital-garden-v3.png" alt="" width="1536" height="1024">
+            <div class="scene-halo"></div>
+            <img class="pixel-person walking" src="/static/profile/assets/dot_yusin1.jpg" alt="" width="520" height="680">
+            <span class="scene-label">_In practice</span><span class="scene-coordinate">Ajou / Suwon</span>
+          </div>
+          <div class="scene scene-research" data-scene="food-allergy" aria-hidden="true">
+            <div class="research-sheet"><span>RESEARCH NOTES</span><div class="paper-lines"></div><p>Pediatric<br><strong>food allergy</strong></p><div class="annotation-line"></div><ul class="research-note-topics"><li>Oral food challenge</li><li>Oral immunotherapy</li><li>Food allergy trajectory</li><li>Big data analysis</li></ul></div>
+            <img class="pixel-person portrait" src="/static/profile/assets/dot_yusin2.jpg" alt="" width="520" height="680">
+            <span class="scene-label">_Questions from care</span>
+          </div>
+          <div class="scene scene-ai" data-scene="medical-ai" aria-hidden="true" inert>
+            <div class="keyword-field" data-keyword-field tabindex="0" role="group" aria-label="Medical AI topics. Move the pointer or tap to explore. Press Enter for a gentle ripple.">
+              <svg class="keyword-mesh" viewBox="0 0 600 440" fill="none" aria-hidden="true"></svg>
+              <span class="keyword key-primary" data-x=".27" data-y=".13">LLM safety</span>
+              <span class="keyword" data-x=".66" data-y=".27">Clinical applications</span>
+              <span class="keyword" data-x=".24" data-y=".39">Benchmarking</span>
+              <span class="keyword key-primary" data-x=".74" data-y=".46">Evaluation</span>
+              <span class="keyword" data-x=".28" data-y=".58">Clinical reasoning</span>
+              <span class="keyword" data-x=".76" data-y=".65">Uncertainty</span>
+              <span class="keyword" data-x=".29" data-y=".76">Human–AI collaboration</span>
+              <span class="keyword" data-x=".73" data-y=".85">Agentic AI</span>
+              <span class="keyword" data-x=".26" data-y=".93">Harness engineering</span>
+              <span class="keyword key-small" data-x=".77" data-y=".10">Robustness</span>
+            </div>
+            <span class="scene-label">_Medical AI research</span><span class="field-hint" aria-hidden="true">Move / tap to explore</span>
+          </div>
+          <div class="scene scene-building" data-scene="building" aria-hidden="true">
+            <div class="build-window"><div class="window-top"><span>_Workspace</span><span>↗</span></div><div class="build-line"><span>01</span> Products & web</div><div class="build-line"><span>02</span> Research tools</div><div class="build-line"><span>03</span> Agent workflows</div><span class="terminal-cursor">_</span></div>
+            <img class="pixel-person turning" src="/static/profile/assets/dot_yusin4.jpg" alt="" width="520" height="680">
+            <span class="scene-label">_From idea to something useful</span>
+          </div>
+          <div class="stage-footer"><span class="stage-number">01 / 04</span><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause ambient motion">Pause motion <span aria-hidden="true">Ⅱ</span></button></div>
+        </div>
+
+        <div class="chapters">
+          <article class="chapter" id="clinical" data-chapter="clinical" aria-labelledby="clinical-title">
+            <div class="chapter-copy"><span class="section-code">01 / Clinical practice</span><h2 id="clinical-title">Caring for<br>children.</h2><p class="chapter-lede">My clinical work spans outpatient care, the pediatric ICU, and inpatient care.</p>
+              <ul class="work-list"><li>Pediatric Allergy & Pulmonology clinic</li><li>Pediatric ICU on-call duties</li><li>Inpatient pediatric care</li></ul>
+              <div class="profile-detail"><p class="role">Clinical instructor & fellow</p><p>Division of Allergy and Pulmonology,<br>Department of Pediatrics</p><p>Ajou University School of Medicine<br>Suwon, Republic of Korea</p></div>
+              <a class="text-link media-link" href="https://www.youtube.com/watch?v=Eiugw48_Yeg" target="_blank" rel="noopener noreferrer" aria-label="Watch During residency: SBS 청춘의국 on YouTube"><svg class="youtube-icon" viewBox="0 0 24 18" aria-hidden="true"><rect x="0" y="1" width="24" height="16" rx="4" fill="currentColor"/><path d="m10 5 6 4-6 4Z" fill="var(--paper)"/></svg>During residency: SBS 청춘의국 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="mobile-art"><img src="/static/profile/assets/dot_yusin1.jpg" alt="Pixel illustration of Yusin in blue scrubs" loading="lazy" width="520" height="680"></div>
+          </article>
+          <article class="chapter" id="food-allergy" data-chapter="food-allergy" aria-labelledby="allergy-title">
+            <div class="chapter-copy"><span class="section-code">02 / Clinical research</span><h2 id="allergy-title">Questions from<br>the clinic.</h2><p class="chapter-lede">My clinical research focuses on pediatric allergy, with a particular interest in food allergy.</p><div class="focus-note"><span class="note-label">Research focus</span><p>Pediatric food allergy</p><ul class="research-focus-topics"><li>Oral food challenge</li><li>Oral immunotherapy</li><li>Food allergy trajectory</li><li>Big data analysis</li></ul></div><a class="text-link" href="#publications">Read publications & abstracts <span aria-hidden="true">↗</span></a></div>
+            <div class="mobile-art"><img src="/static/profile/assets/dot_yusin2.jpg" alt="Pixel portrait of Yusin wearing a white coat" loading="lazy" width="520" height="680"></div>
+          </article>
+          <article class="chapter" id="medical-ai" data-chapter="medical-ai" aria-labelledby="ai-title">
+            <div class="chapter-copy"><span class="section-code">03 / Medical AI research</span><h2 id="ai-title">LLM safety.<br>Clinical applications.</h2><p class="chapter-lede">I study the safety and clinical applications of LLMs, focusing on how their responses are evaluated and used in clinical care.</p><ul class="work-list"><li>LLM safety</li><li>Clinical applications</li><li>Benchmarking &amp; evaluation</li></ul></div>
+            <div class="mobile-art keyword-mobile-mount" data-keyword-mount><button class="field-motion-toggle" type="button" aria-pressed="false" aria-label="Pause ambient motion">Pause motion Ⅱ</button></div>
+          </article>
+          <article class="chapter" id="building" data-chapter="building" aria-labelledby="building-title">
+            <div class="chapter-copy"><span class="section-code">04 / Building with AI</span><h2 id="building-title">Making ideas<br>work.</h2><p class="chapter-lede">I build products and web services, research tools, and agent workflows.</p><ul class="work-list"><li>Products & web services</li><li>Tools for research</li><li>Agent workflows</li></ul></div>
+            <div class="mobile-art"><img src="/static/profile/assets/dot_yusin4.jpg" alt="Pixel illustration of Yusin looking back" loading="lazy" width="520" height="680"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="wordmark" href="#top">yusin.kim_</a><a class="text-link" href="/posts/">Writing</a><a class="text-link" href="#top">Back to top ↑</a></footer>
 <script data-goatcounter="https://leucine.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
