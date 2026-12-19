@@ -15,6 +15,7 @@ Everything is configured in CONFIG below.
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 import sys
@@ -47,7 +48,7 @@ CONFIG = {
         "Physician-researcher in Korea, writing about agents and measurement.",
     ),
     "orcid": "",
-    # Shown in the RSS feed and the homepage <meta name="description">.
+    # Default description for the writing archive and RSS feed.
     "description": (
         "Measurements and notes on AI agents, tooling, and research workflow, "
         "written by a physician-researcher."
@@ -273,17 +274,71 @@ def render_list(section: str, pages: list[Page]) -> str:
     )
 
 
-def render_profile() -> str:
-    """Render the professional homepage separately from the writing archive."""
-    description = (
-        "Yusin Kim, MD. Pediatric specialist in Suwon, Republic of Korea. "
-        "Clinical fellow in pediatric allergy and pulmonology, "
-        "working on clinical research and medical AI."
+PROFILE_PAGES = {
+    "en": {
+        "path": "/",
+        "template": "profile.html",
+        "title": "Yusin Kim, MD | Pediatrician & Researcher at Ajou University",
+        "description": (
+            "Yusin Kim, MD, is a pediatrician and clinical fellow in pediatric allergy and "
+            "pulmonology in Suwon, South Korea. Research interests include food allergy and medical AI."
+        ),
+    },
+    "ko": {
+        "path": "/ko/",
+        "template": "profile-ko.html",
+        "title": "김유신 | 수원 아주대학교병원 소아청소년과 알레르기 진료",
+        "description": (
+            "수원 아주대학교병원에서 소아 알레르기와 호흡기 질환을 진료하는 소아청소년과 전문의 김유신입니다. "
+            "병원 진료 일정과 예약 방법, 소아 식품알레르기 연구를 소개합니다."
+        ),
+    },
+}
+
+PROFILE_LINKS = {
+    "hospital": "https://hosp.ajoumc.or.kr/doctor/profViewPop.do?deptNo=11&profNo=989",
+    "orcid": "https://orcid.org/0000-0002-0303-8907",
+    "scholar": "https://scholar.google.com/citations?user=jyeNhWAAAAAJ&hl=ko",
+}
+
+
+def render_profile(lang: str = "en") -> str:
+    """Use one author identity across the two public profiles."""
+    page = PROFILE_PAGES[lang]
+    site = CONFIG["site_url"].rstrip("/")
+    canonical = site + page["path"]
+    alternates = "\n".join(
+        f'  <link rel="alternate" hreflang="{code}" href="{html.escape(site + variant["path"])}">'
+        for code, variant in PROFILE_PAGES.items()
     )
-    return load_template("profile.html").substitute(
-        description=html.escape(description),
-        canonical=html.escape(CONFIG["site_url"].rstrip("/") + "/"),
+    profile = {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": canonical,
+        "inLanguage": lang,
+        "mainEntity": {
+            "@type": "Person",
+            "@id": site + "/#yusin-kim",
+            "url": site + "/",
+            "name": CONFIG["author"],
+            "alternateName": "김유신",
+            "honorificSuffix": "MD",
+            "jobTitle": "Pediatrician",
+            "affiliation": {"@type": "Organization", "name": "Ajou University School of Medicine"},
+            "sameAs": list(PROFILE_LINKS.values()),
+        },
+    }
+    head = load_template("profile-head.html").substitute(
+        title=html.escape(page["title"]),
+        description=html.escape(page["description"]),
+        canonical=html.escape(canonical),
+        alternates=alternates,
+        profile_json=json.dumps(profile, ensure_ascii=False, indent=2).replace("<", "\\u003c"),
+    )
+    return load_template(page["template"]).substitute(
+        profile_head=head.rstrip(),
         analytics=CONFIG.get("analytics", ""),
+        **{key: html.escape(url) for key, url in PROFILE_LINKS.items()},
     )
 
 
@@ -322,7 +377,9 @@ def render_rss(pages: list[Page]) -> str:
 
 def render_sitemap(pages: list[Page]) -> str:
     site = CONFIG["site_url"].rstrip("/")
-    urls = [f"  <url><loc>{site}/</loc></url>"]
+    urls = [
+        f'  <url><loc>{site}{page["path"]}</loc></url>' for page in PROFILE_PAGES.values()
+    ]
     urls += [f"  <url><loc>{site}/{s}/</loc></url>" for s in SECTIONS]
     urls += [
         f"  <url><loc>{p.full_url}</loc><lastmod>{p.iso_date}</lastmod></url>"
@@ -396,7 +453,8 @@ def build() -> None:
             ),
         )
 
-    write(OUT / "index.html", render_profile())
+    for lang, profile in PROFILE_PAGES.items():
+        write(OUT / profile["path"].strip("/") / "index.html", render_profile(lang))
 
     everything = sorted(
         (p for pages in by_section.values() for p in pages),
