@@ -97,7 +97,6 @@ html:lang(ko) .record-section h2 { font-size:clamp(26px,3vw,40px); margin-bottom
 .care-row h3 { font-size:19px; font-weight:600; letter-spacing:-.04em; }
 .care-row p { max-width:38em; line-height:1.8; letter-spacing:-.02em; text-wrap:pretty; }
 .care-row .profile-links, .care-row p + .text-link { margin-top:14px; }
-.phone { color:var(--blue); white-space:nowrap; text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:860px) {
   .care-row { grid-template-columns:145px 1fr; gap:24px; }
   .section-heading .profile-links { margin-top:16px; }
