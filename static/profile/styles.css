@@ -76,7 +76,7 @@
 }
 
 /* Language navigation and researcher profiles */
-.site-header nav { align-items:center; }
+.site-header nav { align-items:center; white-space:nowrap; }
 .language-link { color:var(--blue); padding-block:10px; }
 .language-link:lang(ko) { font:600 14px var(--sans); }
 .profile-links { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 26px; }
@@ -118,6 +118,24 @@ html:lang(ko) .record-section h2 { font-size:clamp(26px,3vw,40px); margin-bottom
 @media(min-width:561px) and (max-width:1200px) {
   .hero { column-gap:24px; }
   .hero-portrait { min-width:0; transform:none; }
+}
+/* Professional contact */
+.contact { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-block:60px; border-block:1px solid var(--line); }
+.contact h2 { margin:0; font:500 clamp(32px,4vw,52px)/1.15 var(--display); letter-spacing:-.04em; }
+html:lang(ko) .contact h2 { font:600 clamp(26px,3vw,40px)/1.35 var(--sans); }
+.contact p { margin:0; }
+.contact .profile-links { margin:12px 0 24px; color:var(--blue); }
+.contact .text-link { border-color:currentColor; font:500 16px/1.6 var(--mono); }
+.contact .text-link:hover { color:var(--ink); }
+.contact-care { font-size:15px; color:#54564f; }
+.contact-care a { text-wrap:balance; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:700px) {
+  .contact { grid-template-columns:1fr; padding-block:36px; gap:18px; }
+}
+@media(max-width:400px) {
+  .site-header { width:calc(100% - 28px); gap:6px; }
+  .site-header .wordmark { font-size:16px; }
+  .site-header nav { gap:8px; }
 }
 @media(max-width:350px) {
   html:lang(en) .site-header nav a[href="#clinical"] { display:none; }

@@ -296,7 +296,9 @@ PROFILE_PAGES = {
     },
 }
 
+PROFILE_EMAIL = "leucine.ped@gmail.com"
 PROFILE_LINKS = {
+    "linkedin": "https://www.linkedin.com/in/yusin-kim-md/",
     "hospital": "https://hosp.ajoumc.or.kr/doctor/profViewPop.do?deptNo=11&profNo=989",
     "orcid": "https://orcid.org/0000-0002-0303-8907",
     "scholar": "https://scholar.google.com/citations?user=jyeNhWAAAAAJ&hl=ko",
@@ -338,6 +340,7 @@ def render_profile(lang: str = "en") -> str:
     )
     return load_template(page["template"]).substitute(
         profile_head=head.rstrip(),
+        email=html.escape(PROFILE_EMAIL),
         analytics=CONFIG.get("analytics", ""),
         **{key: html.escape(url) for key, url in PROFILE_LINKS.items()},
     )
